@@ -1,0 +1,13 @@
+{
+  "name": "nextgen-server",
+  "version": "1.0.0",
+  "description": "Server-driven UI backend. Owns scene graph, positions and animations; pushes to Flutter clients over WebSocket.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

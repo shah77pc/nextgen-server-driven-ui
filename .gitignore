@@ -1,0 +1,15 @@
+node_modules/
+.dart_tool/
+.flutter-plugins*
+.packages
+build/
+.idea/
+.vscode/
+*.iml
+*.log
+*.exe
+*.dll
+*.pdb
+*.zip
+*.tar
+*.gz

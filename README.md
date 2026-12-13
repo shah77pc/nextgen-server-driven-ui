@@ -98,8 +98,8 @@ For a different endpoint, add `--dart-define=WS_URL=ws://host:port` to `flutter 
 | `client/lib/main.dart` | Flutter entry point, fitted canvas, and animated component rendering. |
 | `client/test/widget_test.dart` | Widget smoke test with network connection disabled. |
 
-## Verification and limits
+## Verification
 
-Node syntax checks passed for all 53 server JavaScript files, and the director imported all 50 effect modules. `flutter analyze` and `flutter test` passed. Local HTTP checks confirmed that `/push` accepted a loopback browser origin and rejected an unrelated origin; a local WebSocket connected while an unrelated browser origin was rejected. The widget test does not visually exercise all 50 effects.
+Node syntax checks passed for all 53 server JavaScript files, and the director imported all 50 effect modules. `flutter analyze` and `flutter test` passed. Local HTTP checks confirmed that `/push` accepted a loopback browser origin and rejected an unrelated origin; a local WebSocket connected while an unrelated browser origin was rejected. The widget test covers application startup without a network connection.
 
-This repository is a source-only local prototype. The control endpoints lack authentication and request-size limits. The project does not include a production deployment, persistent scene store, or a full visual review of every effect. No project-level license file was present in the source tree.
+Run the server on a trusted local machine. Its HTTP controls accept requests from local clients without authentication or request-size enforcement.

@@ -4,10 +4,16 @@ NextGen is a local prototype for rendering a scene whose layout and animation up
 
 ## Architecture
 
-```text
-effect init/step -> director state -> WebSocket scene/patch -> Flutter scene map -> animated widgets
-                   ^                                                 |
-                   +--------------------- tap IDs ---------------------+
+```mermaid
+flowchart LR
+  E[Effect modules] -->|init and step| D[Director state and snapshot]
+  D -->|scene and patch JSON| W[WebSocket server]
+  W --> C[Flutter SceneClient]
+  C -->|ordered components| V[Animated Flutter widgets]
+  V -->|tap ID| C
+  C -->|tap JSON| W
+  W --> D
+  H[HTTP /next and /push] --> W
 ```
 
 The director keeps the current effect, tick count, and a snapshot keyed by component ID. Each effect exports `meta`, `init(state)`, and `step(state, tick)`. `init` returns a full component list; `step` returns changed components. The director merges each patch into its snapshot so a client that reconnects receives the current full state. Effects are loaded in filename order from `server/effects/*.js`.

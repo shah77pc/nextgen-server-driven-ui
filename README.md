@@ -74,7 +74,7 @@ npm ci
 npm start
 ```
 
-The repository omits generated Flutter platform runners. In a second terminal, generate the needed runners and launch the client:
+In a second terminal, generate the Flutter platform runners and launch the client:
 
 ```sh
 cd client
@@ -84,6 +84,8 @@ flutter run -d chrome
 ```
 
 For a different endpoint, add `--dart-define=WS_URL=ws://host:port` to `flutter run`. A local control example is `curl -X POST http://127.0.0.1:8080/next`. [RUN.md](RUN.md) contains the short command reference.
+
+For a release web build, run `flutter build web --release --no-tree-shake-icons`. The scene protocol supplies icon codepoints at runtime, so Flutter needs the Material Icons font available in the build.
 
 ## Source map
 
